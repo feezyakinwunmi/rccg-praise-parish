@@ -13,8 +13,10 @@ const aboutItems = [
   { name: "Ministries", href: "/about/ministries", note: "Ways to serve" },
 ];
 
+// "Churches" lists every area and parish of Lagos Province 132.
 const navItems = [
   { name: "Services", href: "/services" },
+  { name: "Churches", href: "/churches" },
   { name: "Events", href: "/events" },
   { name: "Gallery", href: "/gallery" },
   { name: "Join", href: "/join" },
@@ -47,10 +49,10 @@ export default function Navbar() {
   }, []);
 
   // Pages with a full photo header: the bar sits over the photo until you scroll.
-  const photoPages = ["/", "/services", "/about", "/about/story", "/about/leadership", "/about/ministries"];
-  // Each pastor's own page (/about/leadership/<id>) also opens on a photo.
-  const isPastorPage = pathname.startsWith("/about/leadership/");
-  const overPhoto = (photoPages.includes(pathname) || isPastorPage) && !scrolled && !mobileOpen;
+  const photoPages = ["/", "/services", "/churches", "/about", "/about/story", "/about/leadership", "/about/ministries"];
+  // Each church's own page (/churches/<id>) also opens on a photo header.
+  const isChurchPage = pathname.startsWith("/churches/");
+  const overPhoto = (photoPages.includes(pathname) || isChurchPage) && !scrolled && !mobileOpen;
 
   const linkClass = (href: string) => {
     const active = isActive(pathname, href);
