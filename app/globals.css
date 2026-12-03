@@ -154,6 +154,22 @@ body {
   }
 }
 
+/* -----------------------------------------------------------------------------
+   HEADINGS IN TITLE CASE
+   Every word in a heading starts with a capital letter:
+   "The family church where you belong" shows as "The Family Church Where You Belong".
+   It is done here in CSS, so the text in the code can stay in normal sentence
+   case and every new heading follows the rule automatically.
+   `.title-case` applies the same rule to titles that are not h1/h2/h3 tags
+   (menu items, card titles, tabs).
+   ----------------------------------------------------------------------------- */
+h1,
+h2,
+h3,
+.title-case {
+  text-transform: capitalize;
+}
+
 /* Scroll reveal */
 .reveal {
   opacity: 0;
