@@ -1,11 +1,24 @@
 import type { ReactNode } from "react";
 
+// =============================================================================
+// HEADING SIZES
+// -----------------------------------------------------------------------------
+// "default" suits short headings of two to four words ("Our pastors").
+// "long" is a step smaller for sentence-length headings, so they wrap to two or
+// three lines instead of filling the whole photo.
+// =============================================================================
+const titleSizes = {
+  default: "text-[52px] leading-[0.96] sm:text-[84px] lg:text-[96px]",
+  long: "text-[40px] leading-[1.02] sm:text-[60px] lg:text-[72px]",
+};
+
 /** Full-bleed photo header for inner pages. Sits under the transparent navbar. */
 export default function PhotoHero({
   image,
   position = "center",
   kicker,
   title,
+  titleSize = "default",
   children,
   actions,
   aside,
@@ -15,6 +28,8 @@ export default function PhotoHero({
   position?: string;
   kicker?: string;
   title: string;
+  /** Use "long" for headings longer than about five words. */
+  titleSize?: keyof typeof titleSizes;
   children?: ReactNode;
   actions?: ReactNode;
   aside?: ReactNode;
@@ -35,7 +50,7 @@ export default function PhotoHero({
         <div className={aside ? "grid items-end gap-10 lg:grid-cols-[1fr_380px] lg:gap-16" : ""}>
           <div className="max-w-3xl">
             {kicker && <p className="eyebrow rise mb-6 text-sun">{kicker}</p>}
-            <h1 className="display rise-2 text-[52px] leading-[0.96] tracking-[-0.04em] sm:text-[84px] lg:text-[96px]">
+            <h1 className={`display rise-2 tracking-[-0.04em] ${titleSizes[titleSize]}`}>
               {title}
             </h1>
             {children && <div className="rise-3 mt-6 max-w-xl text-lg leading-8 text-white/80">{children}</div>}

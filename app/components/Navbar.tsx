@@ -4,10 +4,11 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { ArrowUpRight, ChevronDown, Menu, X } from "lucide-react";
+import { church } from "../data/church";
 
 const aboutItems = [
   { name: "About us", href: "/about", note: "Who we are" },
-  { name: "Our story", href: "/about/story", note: "Since 1952, and here since 1999" },
+  { name: "Our story", href: "/about/story", note: "1952 and marching forward" },
   { name: "Leadership", href: "/about/leadership", note: "Our pastors" },
   { name: "Ministries", href: "/about/ministries", note: "Ways to serve" },
 ];
@@ -47,7 +48,9 @@ export default function Navbar() {
 
   // Pages with a full photo header: the bar sits over the photo until you scroll.
   const photoPages = ["/", "/services", "/about", "/about/story", "/about/leadership", "/about/ministries"];
-  const overPhoto = photoPages.includes(pathname) && !scrolled && !mobileOpen;
+  // Each pastor's own page (/about/leadership/<id>) also opens on a photo.
+  const isPastorPage = pathname.startsWith("/about/leadership/");
+  const overPhoto = (photoPages.includes(pathname) || isPastorPage) && !scrolled && !mobileOpen;
 
   const linkClass = (href: string) => {
     const active = isActive(pathname, href);
@@ -73,23 +76,61 @@ export default function Navbar() {
       }`}
     >
       <nav aria-label="Main navigation" className="wrap flex h-[72px] items-center justify-between">
-        <Link href="/" className="group flex items-center gap-3">
-          <img
-            src="/tpplogo.jpg"
-            alt=""
-            className="h-10 w-10 rounded-full bg-white object-contain p-0.5 transition-transform duration-300 group-hover:rotate-[-8deg]"
-          />
-          <span className="leading-tight">
-            <span className={`display block text-[18px] transition-colors ${overPhoto ? "text-white" : "text-ink"}`}>
-              The Praise Parish
+        {/* =====================================================================
+            BRAND BLOCK
+            ---------------------------------------------------------------------
+            Two logos side by side: the Redeemed Christian Church of God logo
+            comes first, then The Praise Parish logo. Beside them sit three
+            short lines (province, parish, address). The wording lives in
+            app/data/church.ts under `headerLines`, so it can be edited there.
+            `min-w-0` + `truncate` stop a long address from pushing the menu
+            button off small phone screens.
+            ===================================================================== */}
+        <Link href="/" className="group flex min-w-0 items-center gap-2.5 sm:gap-3">
+          <span className="flex shrink-0 items-center gap-1.5">
+            {/* 1. RCCG logo */}
+            <img
+              src="/rl.jpeg"
+              alt="Redeemed Christian Church of God logo"
+              className="h-10 w-10 rounded-full bg-white object-contain p-0.5 transition-transform duration-300 group-hover:rotate-[8deg]"
+            />
+            {/* 2. The Praise Parish logo */}
+            <img
+              src="/tpplogo.jpg"
+              alt="The Praise Parish logo"
+              className="h-10 w-10 rounded-full bg-white object-contain p-0.5 transition-transform duration-300 group-hover:rotate-[-8deg]"
+            />
+          </span>
+
+          {/* Three text lines: province, parish name, address */}
+          <span className="min-w-0 leading-[1.2]">
+            <span
+              className={`block truncate text-[11px] font-medium uppercase tracking-[0.06em] transition-colors sm:text-[12px] ${
+                overPhoto ? "text-sun" : "text-plum"
+              }`}
+            >
+              {church.headerLines.province}
             </span>
-            <span className={`block text-[12px] transition-colors ${overPhoto ? "text-white/70" : "text-ink-3"}`}>
-              RCCG · Epe, Lagos
+            <span
+              className={`display block truncate text-[15px] transition-colors sm:text-[17px] ${
+                overPhoto ? "text-white" : "text-ink"
+              }`}
+            >
+              {church.headerLines.parish}
+            </span>
+            <span
+              className={`block truncate text-[11px] transition-colors sm:text-[12px] ${
+                overPhoto ? "text-white/70" : "text-ink-3"
+              }`}
+            >
+              {church.headerLines.address}
             </span>
           </span>
         </Link>
 
-        <div className="hidden items-center gap-8 lg:flex">
+        {/* Desktop links. The gap is a little tighter on `lg` screens so the
+            wider brand block and all the links still fit on one row. */}
+        <div className="hidden shrink-0 items-center gap-6 lg:flex xl:gap-8">
           <div className="group relative">
             <Link href="/about" className={`inline-flex items-center gap-1 ${linkClass("/about")}`}>
               About
@@ -138,7 +179,7 @@ export default function Navbar() {
           aria-label={mobileOpen ? "Close menu" : "Open menu"}
           aria-expanded={mobileOpen}
           onClick={() => setMobileOpen((open) => !open)}
-          className={`-mr-2 flex h-11 w-11 items-center justify-center rounded-full transition-colors lg:hidden ${
+          className={`-mr-2 ml-2 flex h-11 w-11 shrink-0 items-center justify-center rounded-full transition-colors lg:hidden ${
             overPhoto ? "text-white hover:bg-white/15" : "text-ink hover:bg-raised"
           }`}
         >

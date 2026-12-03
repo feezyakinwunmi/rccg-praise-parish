@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight, BookOpen, Clock, MapPin, MessageCircle, Sunrise } from "lucide-react";
+import { ArrowRight, BellRing, BookOpen, Clock, MapPin, Sunrise } from "lucide-react";
 import { sundayServices, weekdayServices } from "../data/schedule";
 import PhotoHero from "../components/PhotoHero";
 import NextService from "../components/NextService";
@@ -39,21 +39,28 @@ const steps = [
     text: "Straight after the second service, the baptismal and believers class meets for new believers and anyone preparing for baptism.",
   },
   {
-    icon: MessageCircle,
-    title: "Join the WhatsApp group",
-    text: "Get parish news and updates through the week, so you know what is coming up.",
-    href: "/join",
+    // Was "Join the WhatsApp group": WhatsApp links have been taken off the site.
+    icon: BellRing,
+    title: "Be the first to know",
+    text: "See the upcoming events, so you know what is coming up at the parish.",
+    href: "/events",
   },
 ];
 
 export default function ServicesPage() {
   return (
     <>
+      {/* -----------------------------------------------------------------
+          HEADER
+          The background is now the photo of Pastor and Pastor Mrs. Alabi.
+          The "When we meet" heading and its paragraph were removed: the
+          header now shows only "Service Times", the next-service card and
+          the day pills along the bottom.
+          ----------------------------------------------------------------- */}
       <PhotoHero
-        image="/ch4.jpg"
-        position="center 62%"
-        kicker="Service times"
-        title="When we meet"
+        image="/mpps.jpg"
+        position="center 28%"
+        title="Service Times"
         aside={<NextService />}
         bottom={
           <nav aria-label="Jump to" className="-mx-1 flex gap-2 overflow-x-auto px-1 pb-1">
@@ -68,10 +75,7 @@ export default function ServicesPage() {
             ))}
           </nav>
         }
-      >
-        Worship, prayer and teaching on Sundays and three times during the week. Everyone is welcome
-        at every service.
-      </PhotoHero>
+      />
 
       {/* Sunday timeline */}
       <section id="sunday" className="wrap scroll-mt-24 py-24 sm:py-32">

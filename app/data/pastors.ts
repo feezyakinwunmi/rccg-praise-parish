@@ -1,10 +1,23 @@
+// =============================================================================
+// PASTORS
+// -----------------------------------------------------------------------------
 // Pastors of The Praise Parish and the parishes under Lagos Province 132.
 //
-// To add a pastor, copy the example at the bottom of this file into the list,
-// put their photos in /public, and fill in the fields. Leave out anything you
-// do not have: every field after `category` is optional except `image`.
+// Every pastor in this list automatically gets:
+//   1. a card on the Leadership page, under their category, and
+//   2. their own page at /about/leadership/<id>
+//      e.g. /about/leadership/sina-and-peace-alabi
+//
+// TO ADD A PASTOR (zonal pastors included):
+//   - copy the example at the bottom of this file into the list
+//   - put their photos in the /public folder
+//   - fill in the fields. Every field after `category` is optional except
+//     `image`, so leave out anything you do not have yet.
+//   - `id` becomes the web address of their page, so use lowercase words
+//     joined with dashes and keep it unique.
+// =============================================================================
 
-export type PastorCategory = "headquarters" | "branch" | "past";
+export type PastorCategory = "headquarters" | "zonal" | "branch" | "past";
 
 export interface Pastor {
   id: string;
@@ -16,6 +29,8 @@ export interface Pastor {
   category: PastorCategory;
   /** Parish they lead, e.g. "RCCG Grace Parish" */
   parish: string;
+  /** Zonal pastors only: the zone they oversee, e.g. "Zone 1" */
+  zone?: string;
   location?: string;
   /** e.g. "Since 2015" or "2004 to 2012" */
   years?: string;
@@ -30,14 +45,19 @@ export interface Pastor {
   email?: string;
 }
 
+// Order the categories appear in on the Leadership page.
+export const categoryOrder: PastorCategory[] = ["headquarters", "zonal", "branch", "past"];
+
 export const categoryLabels: Record<PastorCategory, string> = {
   headquarters: "Headquarters",
+  zonal: "Zonal pastors",
   branch: "Branch pastors",
   past: "Past pastors",
 };
 
 export const categoryIntro: Record<PastorCategory, string> = {
   headquarters: "Pastoral leadership at The Praise Parish, Lagos Province 132 headquarters.",
+  zonal: "Pastors overseeing the zones of Lagos Province 132.",
   branch: "Pastors leading the parishes under Lagos Province 132.",
   past: "Pastors who served the parish and the province before.",
 };
@@ -48,7 +68,7 @@ export const pastors: Pastor[] = [
     name: "Pastor Sina Alabi",
     known: "P.S",
     spouse: "Pastor Mrs. Peace Alabi",
-    role: "Senior pastor",
+    role: "Provincial pastor, LP132",
     category: "headquarters",
     parish: "RCCG The Praise Parish",
     location: "Ora Estate, Epe",
@@ -71,7 +91,8 @@ export const pastors: Pastor[] = [
   //   name: "Pastor Firstname Lastname",
   //   spouse: "Pastor Mrs. Firstname Lastname",
   //   role: "Parish pastor",
-  //   category: "branch",            // "headquarters", "branch" or "past"
+  //   category: "zonal",             // "headquarters", "zonal", "branch" or "past"
+  //   zone: "Zone 1",                 // zonal pastors only: the zone they oversee
   //   parish: "RCCG Name of Parish",
   //   location: "Area, Epe",
   //   years: "Since 2018",
@@ -81,3 +102,17 @@ export const pastors: Pastor[] = [
   //   phone: "+234 800 000 0000",
   // },
 ];
+
+// -----------------------------------------------------------------------------
+// HELPERS used by the individual pastor pages
+// -----------------------------------------------------------------------------
+
+/** Finds one pastor by the `id` in the page address. */
+export function getPastor(id: string): Pastor | undefined {
+  return pastors.find((p) => p.id === id);
+}
+
+/** Web address of a pastor's own page. */
+export function pastorHref(pastor: Pastor): string {
+  return `/about/leadership/${pastor.id}`;
+}

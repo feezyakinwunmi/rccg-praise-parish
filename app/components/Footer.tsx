@@ -51,7 +51,7 @@ export default function Footer() {
             </div>
           </div>
           <p className="mt-6 max-w-xs text-[15px] leading-6 text-white/65">
-            A parish of the Redeemed Christian Church of God, meeting in Ora Estate, Epe since 1999.
+            A parish of the Redeemed Christian Church of God, meeting in Ora Estate, Epe.
           </p>
         </div>
 

@@ -40,7 +40,7 @@ export default function EventsPage() {
 
   return (
     <>
-      <PageIntro kicker="Events" title="What is on at the parish">
+      <PageIntro kicker="Events" title="Upcoming Events">
         Conferences, special Sundays and evenings of praise at The Praise Parish and across Lagos
         Province 132. Everyone is welcome.
       </PageIntro>

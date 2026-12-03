@@ -28,7 +28,7 @@ const practices = [
 ];
 
 const explore = [
-  { title: "Our story", text: "From 1952 to a parish in Ora Estate", href: "/about/story", image: "/epe3.jpg" },
+  { title: "Our story", text: "1952 and marching forward", href: "/about/story", image: "/epe3.jpg" },
   { title: "Leadership", text: "Meet Pastor and Pastor Mrs. Alabi", href: "/about/leadership", image: "/mpps.jpg" },
   { title: "Ministries", text: "Find your place to serve", href: "/about/ministries", image: "/ccq.jpg" },
 ];
@@ -40,7 +40,8 @@ export default function AboutPage() {
         image="/pra.jpg"
         position="center 15%"
         kicker="About the parish"
-        title="People in Epe who gather to worship God"
+        title="Gathering of Worshippers, Fellowshipping With God Daily"
+        titleSize="long"
         bottom={<AboutNav />}
         actions={
           <>
@@ -53,8 +54,8 @@ export default function AboutPage() {
           </>
         }
       >
-        We meet to worship, learn from the Bible and encourage one another. Whether you are new to
-        church or looking for somewhere to settle, there is a place for you here.
+        We meet to worship the Lord God Almighty; we learn from the Bible and encourage one
+        another. Your seat is waiting for you here.
       </PhotoHero>
 
       {/* Facts */}

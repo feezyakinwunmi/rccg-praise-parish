@@ -1,7 +1,15 @@
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight, Briefcase, Code, HeartPulse, Megaphone, Palette, Sprout } from "lucide-react";
 import Reveal from "./Reveal";
+import { titleCase } from "../lib/titleCase";
 
+// =============================================================================
+// SKILLS AND CAREERS SUBJECTS (home page)
+// -----------------------------------------------------------------------------
+// Titles are written in normal sentence case below and shown in Title Case on
+// the page ("Business and Entrepreneurship") through titleCase().
+// Each card links to the training groups on the Join page.
+// =============================================================================
 const programmes = [
   { title: "Technology", description: "Coding, web development, AI and other digital skills.", icon: Code },
   { title: "Business and entrepreneurship", description: "Running a business, marketing, finance and leadership.", icon: Briefcase },
@@ -23,8 +31,8 @@ export default function CareersSection() {
         </Reveal>
         <Reveal delay={100}>
           <p className="text-[17px] leading-8 text-ink-2">
-            The parish offers training in fields where skills are in demand. Each programme has its
-            own WhatsApp group, so you can join one and ask about it there.
+            The parish offers training in fields where skills are in demand. You are invited to
+            join: see the church administrator to get started.
           </p>
           <Link href="/join#careers" className="btn btn-primary mt-8">
             Find a group <ArrowRight size={16} strokeWidth={2} aria-hidden="true" />
@@ -49,13 +57,13 @@ export default function CareersSection() {
                 </span>
               </span>
               <h3 className="display relative mt-10 text-[24px] leading-tight text-ink transition-colors duration-300 group-hover:text-white">
-                {p.title}
+                {titleCase(p.title)}
               </h3>
               <p className="relative mt-2 text-[15px] leading-6 text-ink-2 transition-colors duration-300 group-hover:text-white/70">
                 {p.description}
               </p>
               <span className="relative mt-6 inline-flex items-center gap-1.5 text-sm font-medium text-plum transition-colors duration-300 group-hover:text-sun">
-                Join the WhatsApp group
+                Find out more
                 <ArrowUpRight size={15} strokeWidth={2} className="transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden="true" />
               </span>
             </Link>

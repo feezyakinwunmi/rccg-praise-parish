@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Check, Copy, CreditCard, MessageCircle, Mail } from "lucide-react";
+import { Check, Copy, CreditCard, Mail, Phone } from "lucide-react";
 import { PageIntro } from "../components/ui";
 import Reveal from "../components/Reveal";
 import { church } from "../data/church";
@@ -141,14 +141,13 @@ export default function GivePage() {
                   <Mail size={18} strokeWidth={1.75} className="text-plum" aria-hidden="true" />
                   <span className="text-[15px] text-ink">{church.emails.giving}</span>
                 </a>
+                {/* Was a WhatsApp link; now a normal phone call to the office. */}
                 <a
-                  href={`https://wa.me/${church.whatsapp}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  href={`tel:${church.phones[0].replace(/\s/g, "")}`}
                   className="group flex items-center gap-3 rounded-2xl border border-line px-4 py-3 transition-colors hover:border-plum hover:bg-plum-soft"
                 >
-                  <MessageCircle size={18} strokeWidth={1.75} className="text-plum" aria-hidden="true" />
-                  <span className="text-[15px] tabular-nums text-ink">WhatsApp {church.phones[0]}</span>
+                  <Phone size={18} strokeWidth={1.75} className="text-plum" aria-hidden="true" />
+                  <span className="text-[15px] tabular-nums text-ink">Call {church.phones[0]}</span>
                 </a>
               </div>
             </Reveal>

@@ -16,7 +16,10 @@ export default function AboutNav() {
   return (
     <nav aria-label="About section" className="-mx-1 flex gap-2 overflow-x-auto px-1 pb-1">
       {aboutPages.map((page) => {
-        const active = pathname === page.href;
+        // A pastor's own page (/about/leadership/<id>) keeps the Leadership tab lit.
+        const active =
+          pathname === page.href ||
+          (page.href === "/about/leadership" && pathname.startsWith("/about/leadership/"));
         return (
           <Link
             key={page.href}

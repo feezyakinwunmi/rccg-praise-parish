@@ -2,8 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { ArrowRight, MapPin } from "lucide-react";
-import { sundayServices } from "../data/schedule";
+import { ArrowRight, Sparkles } from "lucide-react";
 
 const SLIDE_MS = 7000;
 
@@ -65,21 +64,22 @@ export default function HeroSlider() {
       <div className="absolute inset-0 bg-[linear-gradient(to_right,rgba(8,16,24,0.55)_0%,rgba(8,16,24,0)_60%)]" />
 
       <div className="wrap relative flex flex-1 flex-col justify-end pb-10 pt-36 sm:pb-12">
-        <div className="grid items-end gap-12 lg:grid-cols-[1fr_380px] lg:gap-16">
+        {/* The white "This Sunday" card that used to sit on the right has been
+            removed, so the hero copy now has the full width to itself. */}
+        <div>
           <div>
-            <p className="rise mb-6 inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-4 py-2 text-[13px] text-white/90 backdrop-blur-sm">
-              <MapPin size={14} strokeWidth={1.75} aria-hidden="true" />
-              Ora Estate, Epe · Lagos Province 132 headquarters
+            {/* Pill above the heading. It now carries the parish's tagline,
+                "The Favoured Family" (it used to show the address). */}
+            <p className="rise mb-6 inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-4 py-2 text-[13px] font-medium text-sun backdrop-blur-sm">
+              <Sparkles size={14} strokeWidth={1.75} aria-hidden="true" />
+              The Favoured Family
             </p>
             <h1 className="display rise-2 max-w-[14ch] text-[48px] leading-[0.98] sm:text-[72px] lg:text-[92px] tracking-[-0.04em]">
               The Family church where you belong
             </h1>
-            <p className="display rise-2 mt-4 text-[24px] text-sun sm:text-[30px] lg:text-[36px] tracking-[-0.02em]">
-              The Favoured Family
-            </p>
             <p className="rise-3 mt-6 max-w-xl text-lg leading-8 text-white/80">
-              Come and worship with us at RCCG The Praise Parish. Sunday school starts at 8:00, and
-              there is a seat for you whether it is your first visit or your hundredth.
+              Come and worship with us at RCCG The Praise Parish. Your seat is waiting for you in
+              The Praise Parish, your family church.
             </p>
             <div className="rise-4 mt-9 flex flex-wrap gap-3">
               <Link href="/contact" className="btn btn-light">
@@ -90,32 +90,6 @@ export default function HeroSlider() {
               </Link>
             </div>
           </div>
-
-          <aside
-            aria-labelledby="sunday-heading"
-            className="rise-4 hidden rounded-3xl bg-card p-7 text-ink shadow-[0_32px_64px_-24px_rgba(0,0,0,0.6)] lg:block"
-          >
-            <div className="mb-5 flex items-center justify-between">
-              <h2 id="sunday-heading" className="display text-[24px]">
-                This Sunday
-              </h2>
-              <span className="rounded-full bg-plum-soft px-3 py-1 text-[12px] font-medium text-plum">
-                Order of service
-              </span>
-            </div>
-            <ul className="space-y-4">
-              {sundayServices.map((s) => (
-                <li key={s.id} className="flex items-baseline text-[15px]">
-                  <span>{s.title}</span>
-                  <span aria-hidden="true" className="leader" />
-                  <span className="whitespace-nowrap font-medium tabular-nums">{s.start}</span>
-                </li>
-              ))}
-            </ul>
-            <Link href="/services" className="text-link mt-6">
-              Weekday services <ArrowRight size={15} strokeWidth={2} aria-hidden="true" />
-            </Link>
-          </aside>
         </div>
 
         {/* Slide controls */}

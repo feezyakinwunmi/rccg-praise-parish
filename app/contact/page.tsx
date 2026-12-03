@@ -10,7 +10,6 @@ import {
   Clock,
   Mail,
   MapPin,
-  MessageCircle,
   Navigation,
   Phone,
 } from "lucide-react";
@@ -56,11 +55,15 @@ export default function ContactPage() {
     document.getElementById("message-form")?.scrollIntoView({ behavior: "smooth", block: "start" });
   };
 
+  // ---------------------------------------------------------------------------
+  // The four cards along the top of the page. Their wording comes from
+  // app/data/church.ts, so address and office hours are edited there.
+  // ---------------------------------------------------------------------------
   const cards = [
     {
       icon: MapPin,
-      title: "Visit",
-      lines: [church.name, ...church.address],
+      title: "Location",
+      lines: church.locationLines,
       href: church.mapsUrl,
       action: "Get directions",
       external: true,
@@ -90,9 +93,9 @@ export default function ContactPage() {
 
   return (
     <>
-      <PageIntro kicker="Contact" title="Get in touch">
-        Questions, prayer requests or planning your first visit. Call, write or come by the office
-        and someone will help.
+      <PageIntro kicker="Contact" title="Get in Touch or Contact Us">
+        Your questions, prayer requests or planning your first visit: please come by the office,
+        someone is waiting to help.
       </PageIntro>
 
       <section className="wrap">
@@ -212,35 +215,17 @@ export default function ContactPage() {
           <Reveal delay={100} className="rounded-3xl bg-navy p-8 text-white">
             <h2 className="display text-[28px]">Need prayer?</h2>
             <p className="mt-2 text-[15px] leading-6 text-white/70">
-              Send a prayer request and the prayer team will stand with you.
+              Send a prayer request. Your testimonies are guaranteed in Jesus&apos; name.
             </p>
             <button type="button" onClick={startPrayerRequest} className="btn btn-light mt-6">
               Send a prayer request <ArrowRight size={16} strokeWidth={2} aria-hidden="true" />
             </button>
           </Reveal>
 
-          <Reveal delay={160}>
-            <a
-              href={`https://wa.me/${church.whatsapp}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="card card-hover group flex items-center gap-4 p-6"
-            >
-              <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#e7f4ec] text-[#16794a]">
-                <MessageCircle size={20} strokeWidth={1.75} aria-hidden="true" />
-              </span>
-              <span className="flex-1">
-                <span className="block text-[17px] font-medium text-ink">Chat on WhatsApp</span>
-                <span className="block text-sm tabular-nums text-ink-3">{church.phones[0]}</span>
-              </span>
-              <ArrowUpRight size={18} strokeWidth={1.75} className="text-ink-3 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden="true" />
-            </a>
-          </Reveal>
-
-          <Reveal delay={220} className="card p-3">
+          <Reveal delay={160} className="card p-3">
             {[
               { name: "Service times", href: "/services" },
-              { name: "Become a member", href: "/join" },
+              { name: "Join the workforce team", href: "/join#workforce-form" },
               { name: "Upcoming events", href: "/events" },
             ].map((l) => (
               <Link

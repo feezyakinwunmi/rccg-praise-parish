@@ -10,6 +10,16 @@ export const metadata: Metadata = {
   description: "Ways to worship, grow and serve through the ministries of RCCG The Praise Parish.",
 };
 
+// =============================================================================
+// MINISTRIES
+// -----------------------------------------------------------------------------
+// One card per ministry. `span: "lg:col-span-2"` makes a card twice as wide on
+// large screens; the grid has three columns, so the spans below are arranged
+// to fill every row with no gaps:
+//   row 1: Worship and music (2) + Children and families (1)
+//   row 2: Youth (1) + Prayer and Bible study (1) + Community service (1)
+//   row 3: Women's ministry (2) + Men's ministry (1)
+// =============================================================================
 const ministries = [
   {
     name: "Worship and music",
@@ -41,16 +51,34 @@ const ministries = [
     image: "/epe6.jpg",
     span: "",
   },
+  {
+    // Women's ministry and its prayer gathering, Altar of Grace.
+    name: "Women's ministry",
+    description: "Altar of Grace prayer: women of the parish gathering to pray, grow and support one another.",
+    image: "/pra.jpg",
+    position: "center 20%",
+    span: "lg:col-span-2",
+  },
+  {
+    name: "Men's ministry",
+    description: "Men of the parish growing together in faith, fellowship and service.",
+    image: "/ch2.jpg",
+    position: "center 30%",
+    span: "",
+  },
 ];
 
 export default function MinistriesPage() {
   return (
     <>
+      {/* Background photo: a worship night crowd (the children's choir photo
+          that used to be here has been taken out of the header). */}
       <PhotoHero
-        image="/ccq.jpg"
-        position="center 30%"
+        image="/epe9.jpg"
+        position="center 40%"
         kicker="Get involved"
-        title="Find your place to serve"
+        title="Your Place to Serve Is Waiting for You"
+        titleSize="long"
         bottom={<AboutNav />}
         actions={
           <Link href="/join" className="btn btn-light">
@@ -58,15 +86,15 @@ export default function MinistriesPage() {
           </Link>
         }
       >
-        There are many ways to take part in the life of the church. Tell us what interests you and we
-        will help you take the next step.
+        Your place to serve is waiting for you. Tell us your interest and you will step in
+        accordingly.
       </PhotoHero>
 
       <section className="wrap py-24 sm:py-32">
         <Reveal className="mb-14 flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
           <div className="max-w-2xl">
             <p className="eyebrow mb-5">Our ministries</p>
-            <h2 className="display text-[44px] leading-[1] tracking-[-0.04em] text-ink sm:text-[60px]">Five ways to get involved</h2>
+            <h2 className="display text-[44px] leading-[1] tracking-[-0.04em] text-ink sm:text-[60px]">Seven ways to get involved</h2>
           </div>
           <Link href="/join" className="btn btn-secondary shrink-0">
             See all departments <ArrowRight size={16} strokeWidth={2} aria-hidden="true" />
@@ -81,7 +109,12 @@ export default function MinistriesPage() {
                 className="group relative block aspect-[4/5] overflow-hidden rounded-[32px] bg-navy-deep text-white sm:aspect-[4/3] lg:aspect-auto lg:h-[440px]"
               >
                 <div className="zoom absolute inset-0">
-                  <img src={m.image} alt="" className="h-full w-full object-cover" />
+                  <img
+                    src={m.image}
+                    alt=""
+                    style={{ objectPosition: m.position ?? "center" }}
+                    className="h-full w-full object-cover"
+                  />
                 </div>
                 <div className="absolute inset-0 bg-[linear-gradient(to_top,rgba(8,16,24,0.92)_0%,rgba(8,16,24,0.25)_55%,rgba(8,16,24,0.05)_100%)]" />
                 <span className="absolute left-6 top-6 text-[13px] tabular-nums text-white/70">0{i + 1}</span>
@@ -105,12 +138,12 @@ export default function MinistriesPage() {
           <div className="max-w-2xl">
             <h2 className="display text-[40px] leading-[1] tracking-[-0.04em] sm:text-[56px]">Not sure where you fit?</h2>
             <p className="mt-5 text-[17px] leading-8 text-white/80">
-              Fill in the workers form and tell us what you are good at. We will help you find a
+              Fill in the workforce form and tell us what you are good at. We will help you find a
               department that suits you.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
-              <Link href="/join" className="btn btn-light">
-                Fill in the workers form <ArrowRight size={16} strokeWidth={2} aria-hidden="true" />
+              <Link href="/join#workforce-form" className="btn btn-light">
+                Fill in the workforce form <ArrowRight size={16} strokeWidth={2} aria-hidden="true" />
               </Link>
               <Link href="/contact" className="btn btn-ghost-light">
                 Ask a question

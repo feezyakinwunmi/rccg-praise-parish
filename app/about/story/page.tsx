@@ -54,7 +54,7 @@ export default function OurStoryPage() {
         image="/epe3.jpg"
         position="center 35%"
         kicker="Our story"
-        title="From 1952 to Ora Estate"
+        title="1952 and Marching Forward"
         bottom={<AboutNav />}
       >
         The Redeemed Christian Church of God began in Nigeria in 1952. Today RCCG congregations around
