@@ -150,7 +150,7 @@ export default function Navbar() {
                     className="group/item flex items-center justify-between rounded-xl px-4 py-3 transition-colors duration-200 hover:bg-raised"
                   >
                     <span>
-                      <span className="block text-[15px] font-medium text-ink">{item.name}</span>
+                      <span className="title-case block text-[15px] font-medium text-ink">{item.name}</span>
                       <span className="block text-[13px] text-ink-3">{item.note}</span>
                     </span>
                     <ArrowUpRight
@@ -210,7 +210,7 @@ export default function Navbar() {
             {aboutOpen && (
               <div className="mb-2 ml-1 border-l-2 border-plum pl-4">
                 {aboutItems.map((item) => (
-                  <Link key={item.href} href={item.href} className="block py-2 text-[17px] text-ink-2">
+                  <Link key={item.href} href={item.href} className="title-case block py-2 text-[17px] text-ink-2">
                     {item.name}
                   </Link>
                 ))}

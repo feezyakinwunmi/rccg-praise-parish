@@ -106,7 +106,7 @@ export default function AboutPage() {
                       <p.icon size={20} strokeWidth={1.75} aria-hidden="true" />
                     </span>
                     <span>
-                      <span className="display block text-[22px] text-ink">{p.title}</span>
+                      <span className="display title-case block text-[22px] text-ink">{p.title}</span>
                       <span className="mt-1 block text-[15px] leading-6 text-ink-2">{p.text}</span>
                     </span>
                   </div>

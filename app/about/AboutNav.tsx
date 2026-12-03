@@ -25,7 +25,7 @@ export default function AboutNav() {
             key={page.href}
             href={page.href}
             aria-current={active ? "page" : undefined}
-            className={`whitespace-nowrap rounded-full px-5 py-2.5 text-sm transition-[background-color,color,border-color] duration-200 ${
+            className={`title-case whitespace-nowrap rounded-full px-5 py-2.5 text-sm transition-[background-color,color,border-color] duration-200 ${
               active
                 ? "bg-white text-ink"
                 : "border border-white/25 text-white/80 hover:border-white hover:bg-white/10 hover:text-white"

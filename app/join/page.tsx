@@ -186,7 +186,7 @@ export default function JoinPage() {
                 >
                   <o.icon size={20} strokeWidth={1.75} aria-hidden="true" />
                 </span>
-                <span className={`display mt-8 block text-[24px] ${o.highlight ? "text-white" : "text-ink"}`}>{o.title}</span>
+                <span className={`display title-case mt-8 block text-[24px] ${o.highlight ? "text-white" : "text-ink"}`}>{o.title}</span>
                 <span className={`mt-1 block text-[15px] ${o.highlight ? "text-white/70" : "text-ink-2"}`}>{o.text}</span>
                 <ArrowUpRight
                   size={18}
