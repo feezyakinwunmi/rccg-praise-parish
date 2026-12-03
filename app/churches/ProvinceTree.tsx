@@ -121,7 +121,7 @@ export default function ProvinceTree() {
                 >
                   <span className="display text-[13px] font-medium uppercase tracking-[0.08em] text-plum">{area.name}</span>
                   {area.label && <span className="display mt-1.5 text-[20px] leading-tight text-ink">{area.label}</span>}
-                  <span className="mt-3 inline-flex items-center gap-1.5 rounded-full bg-raised px-3 py-1 text-[12px] tabular-nums text-ink-2 transition-colors duration-300 group-hover:bg-plum group-hover:text-white">
+                  <span className="mt-3 inline-flex w-fit items-center gap-1.5 rounded-full bg-raised px-3 py-1 text-[12px] tabular-nums text-ink-2 transition-colors duration-300 group-hover:bg-plum group-hover:text-white">
                     {count} {count === 1 ? "parish" : "parishes"}
                     <ArrowDown size={12} strokeWidth={2} className="transition-transform duration-300 group-hover:translate-y-0.5" aria-hidden="true" />
                   </span>

@@ -130,9 +130,10 @@ export default function Navbar() {
           </span>
         </Link>
 
-        {/* Desktop links. The gap is a little tighter on `lg` screens so the
-            wider brand block and all the links still fit on one row. */}
-        <div className="hidden shrink-0 items-center gap-6 lg:flex xl:gap-8">
+        {/* Desktop links. The gap is tighter on `lg` screens (1024 to 1279px)
+            so the three-line brand block and all seven links fit on one row
+            without cutting the parish name short. */}
+        <div className="hidden shrink-0 items-center gap-4 lg:flex xl:gap-8">
           <div className="group relative">
             <Link href="/about" className={`inline-flex items-center gap-1 ${linkClass("/about")}`}>
               About
