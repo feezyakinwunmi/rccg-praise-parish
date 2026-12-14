@@ -25,24 +25,26 @@ export const church = {
   headerLines: {
     province: "RCCG Lagos Province 132",
     parish: "The Praise Parish LP132 HQ",
-    address: "Ora Estate, Majoda, Epe, Lagos State",
+    address: "Ora Estate, Mojoda, Epe, Lagos State",
   },
 
-  // Street address, one line per entry. Spelled "Majoda" to match the
+  // Street address, one line per entry. Spelled "Mojoda" to match the
   // parish's own printed flyers.
-  address: ["Ora Estate, Majoda", "Epe, Lagos State"],
+  address: ["Ora Estate, Mojoda", "Epe, Lagos State"],
 
   // The lines shown on the "Location" card on the contact page.
-  locationLines: ["RCCG The Praise Parish", "LP132 HQ", "Ora Estate, Majoda, Epe, Lagos"],
+  locationLines: ["RCCG The Praise Parish", "LP132 HQ", "Ora Estate, Mojoda, Epe, Lagos"],
 
   mapsUrl: "https://maps.google.com/?q=Ora+Estate+Epe+Lagos+Nigeria",
 
-  phones: ["+234 801 234 5678", "+234 802 345 6789", "+234 803 456 7890"],
+  // LP132 province phone line.
+  phones: ["0708 947 0361"],
 
+  // `general` is the parish inbox: the contact form, prayer requests, giving
+  // questions and join sign-ups all go here. `province` is the LP132 office.
   emails: {
-    general: "info@rccgpraiseparish.org",
-    prayer: "prayer@rccgpraiseparish.org",
-    giving: "giving@rccgpraiseparish.org",
+    general: "rccgthepraiseparishepe@gmail.com",
+    province: "lagosprovince132@gmail.com",
   },
 
   // ---------------------------------------------------------------------------

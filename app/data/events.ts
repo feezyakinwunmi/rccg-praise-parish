@@ -11,9 +11,24 @@ export interface ChurchEvent {
   summary: string;
   details: string;
   image: string;
+  /** Which part of the image to keep in view, e.g. "center 35%". Default: top. */
+  imagePosition?: string;
 }
 
 export const events: ChurchEvent[] = [
+  {
+    id: "carol-sekere-2026",
+    title: "Carol/Sekere 2.0 and First Year Anniversary",
+    date: "2026-12-20",
+    time: "1:00 pm",
+    location: "Provincial Headquarters, The Praise Parish, Ora Estate, Mojoda, Epe",
+    summary:
+      "A carol service themed He Reigns (Exodus 15:18), hosted by Pastor Sina Alabi with guest minister Pastor Kayode Oluwasegun-Ojo.",
+    details:
+      "RCCG Lagos Province 132 presents Carol/Sekere 2.0, together with the province's first year anniversary. The theme is He Reigns, from Exodus 15:18. Pastor Sina Alabi, PICP LP132, hosts, with Pastor Kayode Oluwasegun-Ojo (Pastor KT), PICP LP46. The LP132 Greater Glory Voices, the province mass choir, will minister.",
+    image: "/carol-sekere-2026.jpg",
+    imagePosition: "center 38%",
+  },
   {
     id: "women-of-grace-2026",
     title: "Lagos Province 132 Women of Grace Conference",
@@ -43,7 +58,7 @@ export const events: ChurchEvent[] = [
     title: "Epe Praise Experience 1.0",
     date: "2026-04-19",
     time: "3:00 pm",
-    location: "The Praise Parish, Ora Estate, Majoda, Epe",
+    location: "The Praise Parish, Ora Estate, Mojoda, Epe",
     summary:
       "An evening of praise hosted by Pastor Sina Alabi, with guest minister Pastor Nathaniel Bassey.",
     details:

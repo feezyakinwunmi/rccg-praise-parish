@@ -6,6 +6,9 @@
 // Every pastor in this list gets a card on the Leadership page, under their
 // category. Selecting a card opens their profile.
 //
+// Zonal pastors are NOT listed here: they come from the zones in
+// ./parishes.ts (name, zone and photo), so they are kept in one place.
+//
 // TO ADD A PASTOR:
 //   - copy the example at the bottom of this file into the list
 //   - put their photos in the /public folder
@@ -14,7 +17,7 @@
 //   - `id` must be unique: lowercase words joined with dashes.
 // =============================================================================
 
-export type PastorCategory = "headquarters" | "branch" | "past";
+export type PastorCategory = "headquarters" | "zonal";
 
 export interface Pastor {
   id: string;
@@ -42,14 +45,12 @@ export interface Pastor {
 
 export const categoryLabels: Record<PastorCategory, string> = {
   headquarters: "Headquarters",
-  branch: "Branch pastors",
-  past: "Past pastors",
+  zonal: "Zonal pastors",
 };
 
 export const categoryIntro: Record<PastorCategory, string> = {
   headquarters: "Pastoral leadership at The Praise Parish, Lagos Province 132 headquarters.",
-  branch: "Pastors leading the parishes under Lagos Province 132.",
-  past: "Pastors who served the parish and the province before.",
+  zonal: "Pastors overseeing the zones of Lagos Province 132.",
 };
 
 export const pastors: Pastor[] = [
@@ -58,14 +59,14 @@ export const pastors: Pastor[] = [
     name: "Pastor Sina Alabi",
     known: "P.S",
     spouse: "Pastor Mrs. Peace Alabi",
-    role: "Provincial pastor, LP132",
+    role: "Pastor in charge of province, LP132",
     category: "headquarters",
     parish: "RCCG The Praise Parish",
     location: "Ora Estate, Epe",
     image: "/mpps.jpg",
     imagePosition: "center 25%",
     photos: [
-      { src: "/ps.jpg", caption: "Pastor Sina Alabi" },
+      { src: "/pastors/sina-alabi.jpg", caption: "Pastor Sina Alabi" },
       { src: "/mp1.jpg", caption: "Pastor Mrs. Peace Alabi" },
     ],
     bio: [
@@ -74,6 +75,18 @@ export const pastors: Pastor[] = [
     ],
     focus: ["Teaching", "Evangelism", "Pastoral care", "Counselling", "Women's ministry"],
   },
+  {
+    id: "gbenga-oyewole",
+    name: "Pastor Gbenga Oyewole",
+    role: "APICP Admin, LP132",
+    category: "headquarters",
+    parish: "Lagos Province 132",
+    image: "/pastors/gbenga-oyewole.jpg",
+    imagePosition: "center 15%",
+    bio: [
+      "Pastor Gbenga Oyewole serves Lagos Province 132 as Assistant Pastor in Charge of Province (Admin).",
+    ],
+  },
 
   // Example: copy this block, remove the // marks and fill it in.
   // {
@@ -81,7 +94,7 @@ export const pastors: Pastor[] = [
   //   name: "Pastor Firstname Lastname",
   //   spouse: "Pastor Mrs. Firstname Lastname",
   //   role: "Parish pastor",
-  //   category: "branch",            // "headquarters", "branch" or "past"
+  //   category: "headquarters",
   //   parish: "RCCG Name of Parish",
   //   location: "Area, Epe",
   //   years: "Since 2018",

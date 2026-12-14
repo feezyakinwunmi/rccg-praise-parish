@@ -6,7 +6,6 @@ import { sundayServices } from "../data/schedule";
 const links = [
   { name: "About us", href: "/about" },
   { name: "Service times", href: "/services" },
-  { name: "Our churches", href: "/churches" },
   { name: "Events", href: "/events" },
   { name: "Gallery", href: "/gallery" },
   { name: "Join the parish", href: "/join" },

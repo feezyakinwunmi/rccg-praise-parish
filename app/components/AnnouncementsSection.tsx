@@ -11,7 +11,7 @@ export function EventCard({ event, past }: { event: ChurchEvent; past?: boolean 
   return (
     <article className="card card-hover group flex h-full flex-col overflow-hidden">
       <div className="zoom relative aspect-[4/3] bg-raised">
-        <img src={event.image} alt="" className="h-full w-full object-cover object-top" />
+        <img src={event.image} alt="" style={{ objectPosition: event.imagePosition ?? "center top" }} className="h-full w-full object-cover" />
         <div className="absolute left-4 top-4 flex flex-col items-center rounded-2xl bg-card px-3.5 py-2 text-center shadow-sm">
           <span className="text-[12px] font-medium uppercase text-plum">{month}</span>
           <span className="display text-[26px] leading-none tabular-nums text-ink">{day}</span>

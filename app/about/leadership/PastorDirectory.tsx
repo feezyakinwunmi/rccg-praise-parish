@@ -10,10 +10,67 @@ import {
   type Pastor,
   type PastorCategory,
 } from "../../data/pastors";
+import { areas, parishes, type Area } from "../../data/parishes";
 import Reveal from "../../components/Reveal";
 
 type Filter = "all" | PastorCategory;
-const order: PastorCategory[] = ["headquarters", "branch", "past"];
+const order: PastorCategory[] = ["headquarters", "zonal"];
+
+// Zonal pastors come from the zones in data/parishes.ts.
+const zonalPastors = areas.filter((a) => a.pastor);
+
+function initials(name: string) {
+  return name
+    .replace(/^(Assistant Pastor|Pastor|Deaconess|Deacon|Brother)\s+/i, "")
+    .split(/\s+/)
+    .slice(0, 2)
+    .map((w) => w[0]?.toUpperCase())
+    .join("");
+}
+
+/** Photo, name and zone. No profile to open, so it is not a button. */
+function ZonalPastorCard({ zone }: { zone: Area }) {
+  const hq = parishes.find((p) => p.id === zone.hqParishId);
+  return (
+    <div className="card flex h-full flex-col overflow-hidden">
+      <div className="relative aspect-[4/5] bg-raised">
+        {zone.pastorImage ? (
+          <img
+            src={zone.pastorImage}
+            alt={zone.pastor}
+            style={{ objectPosition: zone.pastorImagePosition ?? "center top" }}
+            className="h-full w-full object-cover"
+          />
+        ) : (
+          // Stand-in until the photo is sent
+          <div className="relative flex h-full w-full items-center justify-center overflow-hidden bg-navy">
+            <div aria-hidden="true" className="absolute -right-1/4 -top-1/3 h-[140%] w-[90%] rounded-full bg-plum/60 blur-3xl" />
+            <span aria-hidden="true" className="display relative text-[56px] tracking-[-0.04em] text-white/85">
+              {initials(zone.pastor ?? "")}
+            </span>
+          </div>
+        )}
+        <span className="absolute left-3 top-3 rounded-full bg-sun px-2.5 py-1 text-[11px] font-medium text-ink">
+          {zone.name}
+        </span>
+      </div>
+      <div className="flex flex-1 flex-col p-4">
+        <p className="text-[12px] text-plum">Zonal pastor</p>
+        <h3 className="display mt-1 text-[18px] leading-tight text-ink">{zone.pastor}</h3>
+        <p className="mt-0.5 text-[13px] text-ink-2">
+          {zone.name}
+          {zone.label && `, ${zone.label}`}
+        </p>
+        {hq && (
+          <p className="mt-auto flex items-center gap-1.5 pt-3 text-[12px] text-ink-3">
+            <Church size={12} strokeWidth={1.75} aria-hidden="true" />
+            <span className="truncate">{hq.name}</span>
+          </p>
+        )}
+      </div>
+    </div>
+  );
+}
 
 function PastorCard({ pastor, onOpen }: { pastor: Pastor; onOpen: () => void }) {
   return (
@@ -30,11 +87,6 @@ function PastorCard({ pastor, onOpen }: { pastor: Pastor; onOpen: () => void }) 
           style={{ objectPosition: pastor.imagePosition ?? "center top" }}
           className="h-full w-full object-cover"
         />
-        {pastor.category === "past" && (
-          <span className="absolute left-3 top-3 rounded-full bg-ink/70 px-2.5 py-1 text-[11px] text-white backdrop-blur-sm">
-            Served {pastor.years ?? "previously"}
-          </span>
-        )}
         <span className="absolute bottom-3 right-3 flex h-9 w-9 translate-y-2 items-center justify-center rounded-full bg-white text-ink opacity-0 transition-[opacity,transform] duration-300 group-hover:translate-y-0 group-hover:opacity-100">
           <ArrowUpRight size={16} strokeWidth={1.75} aria-hidden="true" />
         </span>
@@ -202,14 +254,23 @@ export default function PastorDirectory() {
     );
   }, [query]);
 
-  const counts = Object.fromEntries(order.map((c) => [c, pastors.filter((p) => p.category === c).length]));
+  const zonalMatches = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    if (!q) return zonalPastors;
+    return zonalPastors.filter((z) => [z.pastor, z.name, z.label].some((v) => v?.toLowerCase().includes(q)));
+  }, [query]);
+
+  const counts: Record<PastorCategory, number> = {
+    ...(Object.fromEntries(order.map((c) => [c, pastors.filter((p) => p.category === c).length])) as Record<PastorCategory, number>),
+    zonal: zonalPastors.length,
+  };
   const groups = (filter === "all" ? order : [filter]).map((c) => ({
     category: c,
     items: matches.filter((p) => p.category === c),
   }));
 
   const tabs: { key: Filter; label: string; count: number }[] = [
-    { key: "all", label: "All", count: pastors.length },
+    { key: "all", label: "All", count: pastors.length + zonalPastors.length },
     ...order.map((c) => ({ key: c as Filter, label: categoryLabels[c], count: counts[c] })),
   ];
 
@@ -233,7 +294,7 @@ export default function PastorDirectory() {
             type="search"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search by name or parish"
+            placeholder="Search by name, parish or zone"
             className="field rounded-full pl-11"
           />
         </label>
@@ -269,7 +330,21 @@ export default function PastorDirectory() {
               <h3 className="display text-[26px] text-ink">{categoryLabels[g.category]}</h3>
               <p className="text-sm text-ink-3">{categoryIntro[g.category]}</p>
             </div>
-            {g.items.length === 0 ? (
+            {g.category === "zonal" ? (
+              zonalMatches.length === 0 ? (
+                <p className="rounded-3xl border border-dashed border-line-strong px-6 py-10 text-center text-[15px] text-ink-3">
+                  No pastors match your search.
+                </p>
+              ) : (
+                <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
+                  {zonalMatches.map((z, i) => (
+                    <Reveal key={z.id} delay={(i % 5) * 60}>
+                      <ZonalPastorCard zone={z} />
+                    </Reveal>
+                  ))}
+                </div>
+              )
+            ) : g.items.length === 0 ? (
               <p className="rounded-3xl border border-dashed border-line-strong px-6 py-10 text-center text-[15px] text-ink-3">
                 {query ? "No pastors match your search." : "Profiles will be added here soon."}
               </p>

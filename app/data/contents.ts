@@ -3,92 +3,53 @@ import { MonthlyWord, WeeklyPrayer } from '../types';
 
 export const monthlyWord: MonthlyWord = {
   id: "1",
-  title: "The Good Fight of Faith",
-  verse: "Amos 9:13 - 'Yes, the days are coming when the plowman will overtake the reaper...'",
-  message: "This is your season of supernatural speed. God is accelerating your destiny, your breakthroughs, and your testimonies. What normally takes years, God will do in months. Get ready for divine acceleration in every area of your life.",
-  image: "/month.jpg",
-  date: "April 2026"
+  title: "It Shall End in Praises",
+  verse: "Haggai 2:9 - 'The glory of this latter house shall be greater than of the former, saith the LORD of hosts: and in this place will I give peace, saith the LORD of hosts.'",
+  message: "As the year draws to a close, God's promise stands: what is ahead is greater than what has passed. Whatever this year has held, it shall end in praises.",
+  image: "/word-december-2026.jpg",
+  poster: true,
+  date: "December 2026"
 };
 
 export const weeklyPrayers: WeeklyPrayer[] = [
   {
     id: "1",
-    title: "Prayer for Breakthrough",
-    prayer: "Lord, break every barrier and obstacle standing between me and my destiny. Open doors that no man can shut.",
-    verse: "Isaiah 45:2 - 'I will go before you and make the crooked places straight...'",
+    title: "Prayer for Thanksgiving",
+    prayer: "Father, thank you for carrying me through this year. For every answered prayer, every open door and every day of protection, I give you praise. Receive my thanksgiving in Jesus' name.",
+    verse: "Psalm 100:4 - 'Enter into his gates with thanksgiving, and into his courts with praise: be thankful unto him, and bless his name.'",
     week: 1,
-    date: "Week 1 - April 2026"
+    date: "Week 1 · 1 to 6 December 2026"
   },
   {
     id: "2",
-    title: "Prayer for Family",
-    prayer: "Father, protect my family, unite us in love, and let your peace reign in our home.",
-    verse: "Joshua 24:15 - 'As for me and my house, we will serve the Lord.'",
+    title: "Prayer for Greater Glory",
+    prayer: "Lord, let the glory of my latter days be greater than the former. Where this year held loss or delay, restore and lift me, and let your peace rest on my home.",
+    verse: "Haggai 2:9 - 'The glory of this latter house shall be greater than of the former, saith the LORD of hosts.'",
     week: 2,
-    date: "Week 2 - April 2026"
+    date: "Week 2 · 7 to 13 December 2026"
   },
   {
     id: "3",
-    title: "Prayer for Finances",
-    prayer: "Lord, open the windows of heaven and pour out blessings I cannot contain. Provide for all my needs.",
-    verse: "Malachi 3:10 - 'I will open the windows of heaven and pour out a blessing...'",
+    title: "Prayer for Victory",
+    prayer: "King of kings, you reign over every situation in my life. Every battle I face this season ends in victory, because the Lord reigns for ever.",
+    verse: "Exodus 15:18 - 'The LORD shall reign for ever and ever.'",
     week: 3,
-    date: "Week 3 - April 2026"
+    date: "Week 3 · 14 to 20 December 2026"
   },
   {
     id: "4",
-    title: "Prayer for Healing",
-    prayer: "Jehovah Rapha, heal every sickness, disease, and pain in my body. Restore my health completely.",
-    verse: "Jeremiah 30:17 - 'I will restore health to you and heal you of your wounds.'",
+    title: "Prayer for Peace",
+    prayer: "Prince of Peace, as we celebrate your birth, fill my heart and my family with your peace. Let joy and goodwill fill our homes this Christmas.",
+    verse: "Isaiah 9:6 - 'For unto us a child is born, unto us a son is given: and the government shall be upon his shoulder: and his name shall be called Wonderful, Counsellor, The mighty God, The everlasting Father, The Prince of Peace.'",
     week: 4,
-    date: "Week 4 - April 2026"
+    date: "Week 4 · 21 to 27 December 2026"
   },
   {
     id: "5",
-    title: "Prayer for Nation",
-    prayer: "God, heal our land, guide our leaders, and let righteousness prevail in our nation.",
-    verse: "2 Chronicles 7:14 - 'If my people humble themselves and pray, I will heal their land.'",
+    title: "Prayer for Good Endings",
+    prayer: "Father, let this year end in praises. Close every chapter well, carry me safely into the new year, and let my testimonies be greater than my trials.",
+    verse: "Ecclesiastes 7:8 - 'Better is the end of a thing than the beginning thereof.'",
     week: 5,
-    date: "Week 5 - April 2026"
-  },
-  {
-    id: "6",
-    title: "Prayer for Church",
-    prayer: "Lord, strengthen your church, raise faithful servants, and let your glory fill this house.",
-    verse: "Matthew 16:18 - 'I will build my church, and the gates of Hades shall not prevail against it.'",
-    week: 6,
-    date: "Week 6 - April 2026"
-  },
-  {
-    id: "7",
-    title: "Prayer for Ministry",
-    prayer: "Father, use me as an instrument of your grace. Let my life bring glory to your name.",
-    verse: "2 Timothy 4:2 - 'Preach the word! Be ready in season and out of season.'",
-    week: 7,
-    date: "Week 7 - April 2026"
-  },
-  {
-    id: "8",
-    title: "Prayer for Peace",
-    prayer: "Prince of Peace, calm every storm in my life and fill my heart with your perfect peace.",
-    verse: "John 14:27 - 'Peace I leave with you, My peace I give to you...'",
-    week: 8,
-    date: "Week 8 - April 2026"
-  },
-  {
-    id: "9",
-    title: "Prayer for Wisdom",
-    prayer: "Lord, grant me wisdom and discernment for every decision I need to make.",
-    verse: "James 1:5 - 'If any of you lacks wisdom, let him ask of God...'",
-    week: 9,
-    date: "Week 9 - April 2026"
-  },
-  {
-    id: "10",
-    title: "Prayer for Thanksgiving",
-    prayer: "Father, I thank you for your faithfulness, your goodness, and your unfailing love.",
-    verse: "Psalm 100:4 - 'Enter into His gates with thanksgiving, and into His courts with praise.'",
-    week: 10,
-    date: "Week 10 - April 2026"
+    date: "Week 5 · 28 to 31 December 2026"
   }
 ];

@@ -1,16 +1,11 @@
-import Link from "next/link";
-import { ArrowUpRight, Crown, Globe, MapPin } from "lucide-react";
-import { isAreaHq, parishHref, parishInitials, type Parish } from "../data/parishes";
+import { Crown, Globe, MapPin, Navigation, Phone } from "lucide-react";
+import { hqBadge, parishInitials, parishMapsUrl, type Parish } from "../data/parishes";
 
 // =============================================================================
 // PARISH CARD
 // -----------------------------------------------------------------------------
-// One church in the directory. The whole card opens the parish's own page.
-//
-// Why the link is a "stretched" overlay and not a wrapper: a parish with its
-// own website gets a second link ("Website") inside the card, and a link
-// cannot sit inside another link in valid HTML. So the main link covers the
-// card from behind (absolute, inset-0) and the website link sits above it.
+// One church in the directory: photo, name, pastor and address, with Call,
+// Directions and Website buttons when those details are known.
 //
 // Cards without a photo get a branded cover: navy to plum, a dot texture and
 // the parish's initials, so every card looks finished.
@@ -45,14 +40,15 @@ export function ParishCover({ parish, className = "" }: { parish: Parish; classN
 }
 
 export default function ParishCard({ parish }: { parish: Parish }) {
-  const areaHq = isAreaHq(parish);
+  const badge = hqBadge(parish);
+  const mapsUrl = parishMapsUrl(parish);
+  const action =
+    "inline-flex items-center gap-1.5 rounded-full border border-line-strong px-3 py-1.5 text-[12px] font-medium text-ink transition-colors hover:border-plum hover:bg-plum hover:text-white";
 
   return (
-    <article className="group card card-hover relative flex h-full flex-col overflow-hidden">
-      {/* -------------------------------------------------------------------
-          Cover photo with badges
-          ------------------------------------------------------------------- */}
-      <div className="zoom relative aspect-[16/10] bg-raised">
+    <article className="card flex h-full flex-col overflow-hidden">
+      {/* Cover photo with badges */}
+      <div className="relative aspect-[16/10] bg-raised">
         <ParishCover parish={parish} />
 
         <div className="absolute left-3 top-3 flex flex-wrap gap-1.5">
@@ -61,9 +57,9 @@ export default function ParishCard({ parish }: { parish: Parish }) {
               <Crown size={11} strokeWidth={2} aria-hidden="true" /> Province HQ
             </span>
           )}
-          {areaHq && (
+          {badge && (
             <span className="rounded-full bg-white/90 px-2.5 py-1 text-[11px] font-medium text-ink backdrop-blur-sm">
-              Area HQ
+              {badge}
             </span>
           )}
           {parish.sample && (
@@ -72,41 +68,41 @@ export default function ParishCard({ parish }: { parish: Parish }) {
             </span>
           )}
         </div>
-
-        {/* Arrow that turns and fills on hover */}
-        <span className="absolute bottom-3 right-3 flex h-10 w-10 items-center justify-center rounded-full bg-white text-ink transition-[transform,background-color] duration-300 group-hover:rotate-45 group-hover:bg-sun">
-          <ArrowUpRight size={17} strokeWidth={1.75} aria-hidden="true" />
-        </span>
       </div>
 
-      {/* -------------------------------------------------------------------
-          Text
-          ------------------------------------------------------------------- */}
+      {/* Text and actions */}
       <div className="flex flex-1 flex-col p-5">
-        <h3 className="display text-[20px] leading-tight text-ink transition-colors duration-300 group-hover:text-plum">
-          {/* The stretched link: covers the whole card */}
-          <Link href={parishHref(parish)} className="after:absolute after:inset-0 after:content-['']">
-            {parish.name}
-          </Link>
-        </h3>
+        <h3 className="display text-[20px] leading-tight text-ink">{parish.name}</h3>
         {parish.pastor && <p className="mt-1 text-[14px] text-ink-2">{parish.pastor}</p>}
 
-        <p className="mt-auto flex items-start gap-1.5 pt-4 text-[13px] leading-5 text-ink-3">
-          <MapPin size={13} strokeWidth={1.75} className="mt-[3px] shrink-0" aria-hidden="true" />
-          {parish.address}
-        </p>
+        {parish.address && (
+          <p className="mt-4 flex items-start gap-1.5 text-[13px] leading-5 text-ink-3">
+            <MapPin size={13} strokeWidth={1.75} className="mt-[3px] shrink-0" aria-hidden="true" />
+            {parish.address}
+          </p>
+        )}
 
-        {/* Their own website, sitting above the stretched link */}
-        {parish.website && (
-          <a
-            href={parish.website}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="relative z-10 mt-3 inline-flex w-fit items-center gap-1.5 rounded-full border border-line-strong px-3 py-1.5 text-[12px] font-medium text-ink transition-colors hover:border-plum hover:bg-plum hover:text-white"
-          >
-            <Globe size={12} strokeWidth={2} aria-hidden="true" />
-            Website
-          </a>
+        {(parish.phone || mapsUrl || parish.website) && (
+          <div className="mt-auto flex flex-wrap gap-2 pt-5">
+            {parish.phone && (
+              <a href={`tel:${parish.phone.replace(/\s/g, "")}`} className={`${action} tabular-nums`}>
+                <Phone size={12} strokeWidth={2} aria-hidden="true" />
+                {parish.phone}
+              </a>
+            )}
+            {mapsUrl && (
+              <a href={mapsUrl} target="_blank" rel="noopener noreferrer" className={action}>
+                <Navigation size={12} strokeWidth={2} aria-hidden="true" />
+                Directions
+              </a>
+            )}
+            {parish.website && (
+              <a href={parish.website} target="_blank" rel="noopener noreferrer" className={action}>
+                <Globe size={12} strokeWidth={2} aria-hidden="true" />
+                Website
+              </a>
+            )}
+          </div>
         )}
       </div>
     </article>

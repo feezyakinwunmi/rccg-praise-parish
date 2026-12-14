@@ -37,24 +37,43 @@ export default function WordAndPrayer() {
 
       <div className="grid gap-6 lg:grid-cols-[7fr_5fr]">
         <Reveal>
-          <article className="group relative flex min-h-[560px] flex-col justify-end overflow-hidden rounded-[32px] bg-navy-deep text-white">
-            <div className="zoom absolute inset-0">
-              <img src={monthlyWord.image} alt="" className="h-full w-full object-cover" />
-            </div>
-            <div className="absolute inset-0 bg-[linear-gradient(to_top,rgba(8,16,24,0.95)_0%,rgba(8,16,24,0.6)_50%,rgba(8,16,24,0.2)_100%)]" />
-            <div className="relative p-7 sm:p-10">
-              <span className="inline-flex items-center gap-2 rounded-full bg-sun px-3 py-1.5 text-[13px] font-medium text-ink">
-                <BookOpen size={14} strokeWidth={2} aria-hidden="true" />
-                Word for {monthlyWord.date}
-              </span>
-              <h3 className="display mt-5 text-[36px] leading-[1.05] sm:text-[48px] tracking-[-0.04em]">{monthlyWord.title.trim()}</h3>
-              <blockquote className="mt-5 border-l-2 border-sun pl-5">
-                <p className="text-[19px] leading-8 text-white/90">{word.text}</p>
-                <cite className="mt-1 block text-sm not-italic text-white/60">{word.ref}</cite>
-              </blockquote>
-              <p className="mt-5 max-w-2xl text-[16px] leading-7 text-white/75">{monthlyWord.message}</p>
-            </div>
-          </article>
+          {monthlyWord.poster ? (
+            // Flyer with its own text: shown whole, with the words beside it.
+            <article className="grid h-full overflow-hidden rounded-[32px] bg-navy-deep text-white sm:grid-cols-[5fr_6fr]">
+              <img src={monthlyWord.image} alt={monthlyWord.title.trim()} className="h-full w-full object-cover" />
+              <div className="flex flex-col justify-center p-7 sm:p-10">
+                <span className="inline-flex w-fit items-center gap-2 rounded-full bg-sun px-3 py-1.5 text-[13px] font-medium text-ink">
+                  <BookOpen size={14} strokeWidth={2} aria-hidden="true" />
+                  Word for {monthlyWord.date}
+                </span>
+                <h3 className="display mt-5 text-[32px] leading-[1.05] tracking-[-0.04em] sm:text-[40px]">{monthlyWord.title.trim()}</h3>
+                <blockquote className="mt-5 border-l-2 border-sun pl-5">
+                  <p className="text-[17px] leading-7 text-white/90">{word.text}</p>
+                  <cite className="mt-1 block text-sm not-italic text-white/60">{word.ref}</cite>
+                </blockquote>
+                <p className="mt-5 text-[15px] leading-7 text-white/75">{monthlyWord.message}</p>
+              </div>
+            </article>
+          ) : (
+            <article className="group relative flex min-h-[560px] flex-col justify-end overflow-hidden rounded-[32px] bg-navy-deep text-white">
+              <div className="zoom absolute inset-0">
+                <img src={monthlyWord.image} alt="" className="h-full w-full object-cover" />
+              </div>
+              <div className="absolute inset-0 bg-[linear-gradient(to_top,rgba(8,16,24,0.95)_0%,rgba(8,16,24,0.6)_50%,rgba(8,16,24,0.2)_100%)]" />
+              <div className="relative p-7 sm:p-10">
+                <span className="inline-flex items-center gap-2 rounded-full bg-sun px-3 py-1.5 text-[13px] font-medium text-ink">
+                  <BookOpen size={14} strokeWidth={2} aria-hidden="true" />
+                  Word for {monthlyWord.date}
+                </span>
+                <h3 className="display mt-5 text-[36px] leading-[1.05] sm:text-[48px] tracking-[-0.04em]">{monthlyWord.title.trim()}</h3>
+                <blockquote className="mt-5 border-l-2 border-sun pl-5">
+                  <p className="text-[19px] leading-8 text-white/90">{word.text}</p>
+                  <cite className="mt-1 block text-sm not-italic text-white/60">{word.ref}</cite>
+                </blockquote>
+                <p className="mt-5 max-w-2xl text-[16px] leading-7 text-white/75">{monthlyWord.message}</p>
+              </div>
+            </article>
+          )}
         </Reveal>
 
         <Reveal delay={120} className="card flex flex-col overflow-hidden">

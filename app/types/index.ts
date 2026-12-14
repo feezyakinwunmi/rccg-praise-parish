@@ -5,6 +5,9 @@ export interface MonthlyWord {
   message: string;
   image: string;
   date: string;
+  /** True when the image is a designed flyer with its own text: it is then
+   *  shown whole beside the words, not behind them. */
+  poster?: boolean;
 }
 
 export interface WeeklyPrayer {

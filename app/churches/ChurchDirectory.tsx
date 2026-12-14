@@ -58,7 +58,7 @@ export default function ChurchDirectory() {
   }, [filter, query]);
 
   const chips: { id: Filter; label: string }[] = [
-    { id: "all", label: "All areas" },
+    { id: "all", label: "All zones" },
     ...areas.map((a) => ({ id: a.id, label: a.name })),
   ];
 
@@ -78,7 +78,7 @@ export default function ChurchDirectory() {
           <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
             {/* Area chips */}
             <LayoutGroup>
-              <div role="tablist" aria-label="Filter by area" className="-mx-1 flex gap-1.5 overflow-x-auto px-1 pb-0.5">
+              <div role="tablist" aria-label="Filter by zone" className="-mx-1 flex gap-1.5 overflow-x-auto px-1 pb-0.5">
                 {chips.map((chip) => {
                   const active = filter === chip.id;
                   return (
@@ -182,7 +182,7 @@ export default function ChurchDirectory() {
               {/* Parish cards */}
               {parishes.length === 0 ? (
                 <p className="rounded-3xl border border-dashed border-line-strong px-6 py-10 text-center text-[15px] text-ink-3">
-                  Parishes in this area will be listed here soon.
+                  Parishes in this zone will be listed here soon.
                 </p>
               ) : (
                 <motion.div layout className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">

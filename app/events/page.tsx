@@ -114,7 +114,7 @@ export default function EventsPage() {
             onClick={(e) => e.stopPropagation()}
           >
             <div className="relative">
-              <img src={selected.image} alt="" className="aspect-[16/9] w-full object-cover object-top" />
+              <img src={selected.image} alt="" style={{ objectPosition: selected.imagePosition ?? "center top" }} className="aspect-[16/9] w-full object-cover" />
               <button
                 type="button"
                 onClick={() => setSelected(null)}

@@ -4,7 +4,7 @@ import Link from "next/link";
 import type { CSSProperties } from "react";
 import { motion, MotionConfig } from "framer-motion";
 import { ArrowDown, ArrowUpRight, Crown } from "lucide-react";
-import { areas, parishHref, parishesInArea, provinceHq } from "../data/parishes";
+import { areas, parishesInArea, provinceHq } from "../data/parishes";
 import { ParishCover } from "./ParishCard";
 
 // =============================================================================
@@ -16,7 +16,8 @@ import { ParishCover } from "./ParishCard";
 //                                  |
 //            ---------------------------------------------
 //            |                     |                     |
-//        [ Area 1 ]            [ Area 2 ]            [ Area 3 ]
+//        [ Zone 1 ]            [ Zone 2 ]            [ Zone 3 ]
+//        [ Zone 4 ]            [ Zone 5 ]            [ Zone 6 ] ...
 //
 // The connecting lines "draw" themselves when the diagram scrolls into view
 // (scaleY / scaleX from 0 to 1), then the area nodes rise in one by one.
@@ -31,6 +32,9 @@ import { ParishCover } from "./ParishCard";
 const ease = [0.22, 1, 0.36, 1] as const;
 
 export default function ProvinceTree() {
+  // Columns of zone boxes from tablet up: three, or fewer if there are fewer zones.
+  const cols = Math.min(areas.length, 3);
+
   return (
     <MotionConfig reducedMotion="user">
       <div className="relative">
@@ -45,7 +49,7 @@ export default function ProvinceTree() {
           className="relative z-10 mx-auto max-w-2xl"
         >
           <Link
-            href={parishHref(provinceHq)}
+            href="/"
             className="group flex items-center gap-5 overflow-hidden rounded-[28px] bg-navy p-3 pr-6 text-white shadow-[0_32px_64px_-32px_rgba(18,38,58,0.7)] transition-transform duration-500 [transition-timing-function:var(--ease-soft)] hover:-translate-y-1"
           >
             <div className="zoom h-24 w-24 shrink-0 overflow-hidden rounded-[20px] sm:h-28 sm:w-36">
@@ -83,8 +87,8 @@ export default function ProvinceTree() {
             viewport={{ once: true }}
             transition={{ duration: 0.8, ease, delay: 0.7 }}
             // The bar runs from the centre of the first column to the centre of
-            // the last, which is (100 / number of areas / 2)% in from each side.
-            style={{ left: `${50 / areas.length}%`, right: `${50 / areas.length}%` }}
+            // the last, which is (100 / number of columns / 2)% in from each side.
+            style={{ left: `${50 / cols}%`, right: `${50 / cols}%` }}
             className="absolute top-7 h-px origin-center bg-line-strong"
           />
         </div>
@@ -92,12 +96,12 @@ export default function ProvinceTree() {
         {/* -----------------------------------------------------------------
             3. Area nodes
             ----------------------------------------------------------------- */}
-        {/* One column on phones; one column per area from tablet up. The
-            area count is passed in as a CSS variable so the grid adapts to
-            however many areas the data file lists. */}
+        {/* One column on phones; up to three columns from tablet up, so
+            nine zones sit in three rows. The column count is passed in as a
+            CSS variable. */}
         <ol
           className="relative mt-6 grid grid-cols-1 gap-4 border-l border-line-strong pl-6 md:mt-0 md:border-l-0 md:pl-0 md:[grid-template-columns:repeat(var(--area-cols),minmax(0,1fr))]"
-          style={{ "--area-cols": areas.length } as CSSProperties}
+          style={{ "--area-cols": cols } as CSSProperties}
         >
           {areas.map((area, i) => {
             const count = parishesInArea(area).length;
@@ -110,8 +114,10 @@ export default function ProvinceTree() {
                 transition={{ duration: 0.7, ease, delay: 0.9 + i * 0.12 }}
                 className="relative"
               >
-                {/* Short drop from the bar into each node (desktop) */}
-                <span aria-hidden="true" className="absolute -top-7 left-1/2 hidden h-7 w-px bg-line-strong md:block" />
+                {/* Short drop from the bar into each node of the first row (desktop) */}
+                {i < cols && (
+                  <span aria-hidden="true" className="absolute -top-7 left-1/2 hidden h-7 w-px bg-line-strong md:block" />
+                )}
                 {/* Tick from the rail into each node (phone) */}
                 <span aria-hidden="true" className="absolute -left-6 top-1/2 h-px w-6 bg-line-strong md:hidden" />
 

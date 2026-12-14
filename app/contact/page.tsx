@@ -40,7 +40,7 @@ export default function ContactPage() {
     e.preventDefault();
     try {
       // Opens the visitor's email app. Connect a form backend to send directly.
-      const to = form.subject === "Prayer request" ? church.emails.prayer : church.emails.general;
+      const to = church.emails.general;
       const body = `Name: ${form.name}\nEmail: ${form.email}\nPhone: ${form.phone}\n\n${form.message}`;
       window.location.href = `mailto:${to}?subject=${encodeURIComponent(form.subject)}&body=${encodeURIComponent(body)}`;
       setStatus({ type: "success", message: "Your email app should open with your message. Press send to finish." });

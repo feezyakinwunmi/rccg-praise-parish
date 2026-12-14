@@ -135,11 +135,11 @@ export default function GivePage() {
               </p>
               <div className="mt-5 space-y-2">
                 <a
-                  href={`mailto:${church.emails.giving}`}
+                  href={`mailto:${church.emails.general}`}
                   className="group flex items-center gap-3 rounded-2xl border border-line px-4 py-3 transition-colors hover:border-plum hover:bg-plum-soft"
                 >
                   <Mail size={18} strokeWidth={1.75} className="text-plum" aria-hidden="true" />
-                  <span className="text-[15px] text-ink">{church.emails.giving}</span>
+                  <span className="text-[15px] text-ink">{church.emails.general}</span>
                 </a>
                 {/* Was a WhatsApp link; now a normal phone call to the office. */}
                 <a

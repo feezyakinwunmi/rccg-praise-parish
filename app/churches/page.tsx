@@ -22,14 +22,14 @@ import ChurchDirectory from "./ChurchDirectory";
 export const metadata: Metadata = {
   title: "Churches | RCCG Lagos Province 132",
   description:
-    "Find a parish of RCCG Lagos Province 132. The Praise Parish in Ora Estate, Epe is the province headquarters, with parishes across every area.",
+    "Find a parish of RCCG Lagos Province 132. The Praise Parish in Ora Estate, Epe is the province headquarters, with parishes across nine zones.",
 };
 
 export default function ChurchesPage() {
   // The figures shown along the bottom of the header.
   const stats = [
     { figure: "LP132", label: "RCCG Lagos Province 132" },
-    { figure: String(areas.length), label: areas.length === 1 ? "Area" : "Areas" },
+    { figure: String(areas.length), label: areas.length === 1 ? "Zone" : "Zones" },
     { figure: String(parishCount), label: "Parishes, HQ included" },
   ];
 
@@ -63,7 +63,7 @@ export default function ChurchesPage() {
         }
       >
         The Praise Parish is the headquarters of RCCG Lagos Province 132. Find a parish near you,
-        area by area, and get to know each one.
+        zone by zone, and get to know each one.
       </PhotoHero>
 
       {/* ===================================================================
@@ -73,7 +73,7 @@ export default function ChurchesPage() {
         <Reveal className="mx-auto mb-14 max-w-2xl text-center">
           <p className="eyebrow mb-5 justify-center">How the province is organised</p>
           <h2 className="display text-[36px] leading-[1.02] tracking-[-0.04em] text-ink sm:text-[52px]">
-            The headquarters, its areas and their parishes
+            The headquarters, its zones and their parishes
           </h2>
         </Reveal>
         <ProvinceTree />
