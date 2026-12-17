@@ -13,13 +13,13 @@ export default function ServicesSection() {
           <Reveal>
             <p className="eyebrow mb-5 text-sun">Sundays at the parish</p>
             <h2 className="display text-[40px] leading-[1.02] sm:text-[60px] tracking-[-0.04em]">
-              Come early, Sunday school starts at eight
+              Come early: Sunday school starts at eight
             </h2>
           </Reveal>
           <Reveal delay={100}>
             <p className="text-[17px] leading-8 text-white/75">
               Sunday school is where foundations are laid and questions get answered. It runs from
-              8:00 to 9:00, alongside the early risers service, before the second service begins.
+              8:00 to 9:00 am, alongside the early risers service, before the second service begins.
             </p>
             <Link href="/services" className="btn btn-light mt-8">
               Full weekly schedule <ArrowRight size={16} strokeWidth={2} aria-hidden="true" />

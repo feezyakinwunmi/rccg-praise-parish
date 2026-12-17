@@ -66,7 +66,7 @@ export default function AnnouncementsSection() {
             <h2 className="display text-[40px] leading-[1.02] text-ink sm:text-[60px] tracking-[-0.04em]">{heading}</h2>
             {now && upcoming.length === 0 && (
               <p className="mt-5 text-[17px] leading-7 text-ink-2">
-                Nothing new is on the calendar yet. Here is what we gathered for most recently.
+                Nothing new is on the calendar yet. Here are our most recent gatherings.
               </p>
             )}
           </div>

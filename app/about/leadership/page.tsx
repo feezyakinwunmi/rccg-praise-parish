@@ -22,8 +22,8 @@ export default function LeadershipPage() {
         title="Our pastors"
         bottom={<AboutNav />}
       >
-        Pastor Sina Alabi and Pastor Mrs. Peace Alabi, the Provincial Pastor of LP132, lead The
-        Praise Parish, together with other senior pastors serving in the parishes across Lagos
+        Pastor Sina Alabi, the Provincial Pastor of LP132, and Pastor Mrs. Peace Alabi lead The
+        Praise Parish, together with the other senior pastors serving in parishes across Lagos
         Province 132.
       </PhotoHero>
 

@@ -3,10 +3,10 @@ import { MonthlyWord, WeeklyPrayer } from '../types';
 
 export const monthlyWord: MonthlyWord = {
   id: "1",
-  title: "It Shall End in Praises",
+  title: "It Shall End in Praise",
   verse: "Haggai 2:9 - 'The glory of this latter house shall be greater than of the former, saith the LORD of hosts: and in this place will I give peace, saith the LORD of hosts.'",
-  message: "As the year draws to a close, God's promise stands: what is ahead is greater than what has passed. Whatever this year has held, it shall end in praises.",
-  image: "/word-december-2026.jpg",
+  message: "As the year draws to a close, God's promise stands: what is ahead is greater than what has passed. Whatever this year has held, it shall end in praise.",
+  image: "/word-december-2026-praise.jpg",
   poster: true,
   date: "December 2026"
 };
@@ -47,7 +47,7 @@ export const weeklyPrayers: WeeklyPrayer[] = [
   {
     id: "5",
     title: "Prayer for Good Endings",
-    prayer: "Father, let this year end in praises. Close every chapter well, carry me safely into the new year, and let my testimonies be greater than my trials.",
+    prayer: "Father, let this year end in praise. Close every chapter well, carry me safely into the new year, and let my testimonies be greater than my trials.",
     verse: "Ecclesiastes 7:8 - 'Better is the end of a thing than the beginning thereof.'",
     week: 5,
     date: "Week 5 · 28 to 31 December 2026"

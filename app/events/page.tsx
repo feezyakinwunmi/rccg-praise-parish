@@ -72,7 +72,7 @@ export default function EventsPage() {
                 {group.items.length === 0 ? (
                   <p className="text-[17px] text-ink-2">
                     {group.key === "upcoming"
-                      ? "No new events are announced yet. Our weekly services carry on as usual."
+                      ? "No new events have been announced yet. Our weekly services carry on as usual."
                       : "No past events to show."}{" "}
                     {group.key === "upcoming" && (
                       <Link href="/services" className="text-link">

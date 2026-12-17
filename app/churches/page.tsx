@@ -102,7 +102,7 @@ export default function ChurchesPage() {
               </h2>
               <p className="mt-5 max-w-xl text-[17px] leading-8 text-white/75">
                 Send your parish&apos;s details, photos and service times to the province office.
-                If your parish has its own website, we will link to it from your page.
+                If your parish has its own website, we will link to it from your parish&apos;s listing.
               </p>
             </div>
             <div className="flex flex-wrap gap-3 lg:justify-end">

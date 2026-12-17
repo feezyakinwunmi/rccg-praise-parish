@@ -94,7 +94,7 @@ const options = [
   },
   {
     title: "Be the first to know",
-    text: "Be part of The Praise Parish news.",
+    text: "Keep up with news from The Praise Parish.",
     href: "/events",
     icon: BellRing,
     highlight: false,

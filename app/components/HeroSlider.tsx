@@ -75,10 +75,10 @@ export default function HeroSlider() {
               The Favoured Family
             </p>
             <h1 className="display rise-2 max-w-[14ch] text-[48px] leading-[0.98] sm:text-[72px] lg:text-[92px] tracking-[-0.04em]">
-              The Family church where you belong
+              The family church where you belong
             </h1>
             <p className="rise-3 mt-6 max-w-xl text-lg leading-8 text-white/80">
-              Come and worship with us at RCCG The Praise Parish. Your seat is waiting for you in
+              Come and worship with us at RCCG The Praise Parish. Your seat is waiting for you at
               The Praise Parish, your family church.
             </p>
             <div className="rise-4 mt-9 flex flex-wrap gap-3">

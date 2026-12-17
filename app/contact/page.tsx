@@ -94,8 +94,8 @@ export default function ContactPage() {
   return (
     <>
       <PageIntro kicker="Contact" title="Get in Touch or Contact Us">
-        Your questions, prayer requests or planning your first visit: please come by the office,
-        someone is waiting to help.
+        For questions, prayer requests or help planning your first visit, please come by the
+        office. Someone is waiting to help.
       </PageIntro>
 
       <section className="wrap">

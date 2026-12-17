@@ -86,8 +86,7 @@ export default function MinistriesPage() {
           </Link>
         }
       >
-        Your place to serve is waiting for you. Tell us your interest and you will step in
-        accordingly.
+        Tell us what interests you, and we will help you find the right place to step in.
       </PhotoHero>
 
       <section className="wrap py-24 sm:py-32">
