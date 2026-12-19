@@ -6,6 +6,19 @@ import { PageIntro } from "../components/ui";
 import Reveal from "../components/Reveal";
 import { church } from "../data/church";
 
+// =============================================================================
+// BANK ACCOUNTS SWITCH
+// -----------------------------------------------------------------------------
+// The two account numbers below have not been confirmed by the parish yet, so
+// the bank cards are switched off for now. While this is `false`, the page
+// asks givers to get the account details from the parish office instead.
+//
+// TO SHOW THE CARDS AGAIN:
+//   1. put the parish's real bank names and account numbers in `accounts`
+//   2. change this line to `true`
+// =============================================================================
+const SHOW_BANK_ACCOUNTS = false;
+
 const accounts = [
   {
     bank: "First Bank of Nigeria",
@@ -59,11 +72,38 @@ export default function GivePage() {
             <Reveal>
               <h2 className="display text-[32px] leading-tight text-ink sm:text-[40px] tracking-[-0.04em]">Bank transfer</h2>
               <p className="mt-3 max-w-lg text-[17px] leading-7 text-ink-2">
-                Transfer from your banking app or by USSD, and put what the gift is for in the
-                reference.
+                {SHOW_BANK_ACCOUNTS
+                  ? "Transfer from your banking app or by USSD, and put what the gift is for in the reference."
+                  : "Ask the parish office for the account details, then transfer from your banking app or by USSD and put what the gift is for in the reference."}
               </p>
             </Reveal>
 
+            {/* -------------------------------------------------------------
+                Account details card, shown while the bank cards are off.
+                It points givers to the parish office by phone or email.
+                ------------------------------------------------------------- */}
+            {!SHOW_BANK_ACCOUNTS && (
+              <Reveal className="mt-8 rounded-3xl bg-navy p-7 text-white sm:p-8">
+                <h3 className="display text-[24px] leading-tight">Get the account details from the parish office</h3>
+                <p className="mt-2 max-w-lg text-[15px] leading-6 text-white/70">
+                  Call or email the office and we will send you the parish&apos;s account details.
+                </p>
+                <div className="mt-6 flex flex-wrap gap-3">
+                  <a href={`tel:${church.phones[0].replace(/\s/g, "")}`} className="btn btn-light">
+                    <Phone size={16} strokeWidth={2} aria-hidden="true" />
+                    Call {church.phones[0]}
+                  </a>
+                  <a href={`mailto:${church.emails.general}`} className="btn btn-ghost-light">
+                    <Mail size={16} strokeWidth={2} aria-hidden="true" />
+                    Email the office
+                  </a>
+                </div>
+              </Reveal>
+            )}
+
+            {/* Bank cards: only shown once the real numbers are in and the
+                switch at the top of this file is set to true. */}
+            {SHOW_BANK_ACCOUNTS && (
             <div className="mt-8 grid gap-5 sm:grid-cols-2">
               {accounts.map((a, i) => {
                 const isCopied = copied === a.accountNumber;
@@ -102,6 +142,7 @@ export default function GivePage() {
                 );
               })}
             </div>
+            )}
 
             <Reveal className="mt-14">
               <h2 className="display text-[28px] text-ink">What to write in the reference</h2>
